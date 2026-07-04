@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>スマホ対応 漢字テスト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 12px;
+      color: #222;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 18px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+      min-height: calc(100vh - 24px);
+    }
+    h1 {
+      text-align: center;
+      margin: 8px 0 6px;
+      font-size: 26px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin: 0 0 18px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 14px;
+      font-size: 16px;
+    }
+    select {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      margin-top: 6px;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      background: #fff;
+    }
+    button {
+      width: 100%;
+      padding: 15px 16px;
+      margin-top: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      touch-action: manipulation;
+    }
+    button:active { transform: scale(0.99); }
+    .secondary { background: #555; }
+    .light { background: #e5e7eb; color: #222; }
+    .note {
+      background: #fff7ed;
+      border-left: 6px solid #f97316;
+      padding: 12px;
+      margin-top: 18px;
+      border-radius: 8px;
+      color: #444;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .test-area { margin-top: 12px; }
+    .test-header {
+      padding: 14px;
+      border: 2px solid #222;
+      border-radius: 10px;
+      background: #fafafa;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .test-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .mode-label {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: bold;
+      margin-left: 6px;
+      font-size: 14px;
+    }
+    .progress {
+      margin-top: 16px;
+      font-size: 16px;
+      color: #444;
+      text-align: center;
+      font-weight: bold;
+    }
+    .question-card {
+      margin-top: 14px;
+      border: 2px solid #2563eb;
+      border-radius: 18px;
+      padding: 22px 16px;
+      background: #eef4ff;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .question-number {
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+    .question-text {
+      font-size: clamp(34px, 12vw, 64px);
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-align: center;
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .answer-space {
+      height: 44px;
+      border-bottom: 3px solid #333;
+      margin: 24px auto 0;
+      width: 85%;
+    }
+    .answer-box {
+      margin-top: 16px;
+      padding: 16px;
+      border: 2px solid #047857;
+      border-radius: 14px;
+      background: #ecfdf5;
+      text-align: center;
+    }
+    .answer-label {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .answer-text {
+      font-size: clamp(30px, 10vw, 56px);
+      font-weight: bold;
+      line-height: 1.4;
+    }
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .button-row button { margin-top: 0; }
+    .small-buttons { margin-top: 14px; }
+    .all-answer-box {
+      margin-top: 16px;
+      padding: 14px;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      background: #eef4ff;
+    }
+    .all-answer-box h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .answer-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .hidden { display: none; }
+    @media (min-width: 720px) {
+      .container { padding: 28px; }
+      button {
+        width: auto;
+        min-width: 160px;
+        margin-right: 8px;
+      }
+      .main-start-button { width: 100%; }
+      .button-row button { width: 100%; }
+      .answer-list { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: none;
+        min-height: auto;
+      }
+      .setting-box, .small-buttons, .answer-box, .all-answer-box {
+        display: none !important;
+      }
+      .question-card {
+        min-height: 180px;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>漢字テスト</h1>
+    <p class="subtitle">読みモード・書きモードを選び、スマホ画面を見ながら紙に答える形式です。</p>
+
+    <div id="settingBox" class="setting-box">
+      <label for="testMode">テスト形式</label>
+      <select id="testMode">
+        <option value="write" selected>書きモード：読みを見て漢字を書く</option>
+        <option value="read">読みモード：漢字を見て読みを書く</option>
+      </select>
+
+      <label for="questionCount">出題数</label>
+      <select id="questionCount">
+        <option value="5">5問</option>
+        <option value="10" selected>10問</option>
+        <option value="15">15問</option>
+        <option value="20">20問</option>
+        <option value="all">全問</option>
+      </select>
+
+      <button class="main-start-button" onclick="makeTest()">問題を作る</button>
+
+      <div class="note">
+        使い方：①形式を選ぶ → ②問題を作る → ③紙に答えを書く → ④「この問題の答え」で確認します。<br>
+        Teamsで配布する場合は、HTMLファイルをダウンロードしてブラウザで開かせてください。
+      </div>
+    </div>
+
+    <div id="testArea" class="test-area hidden">
+      <div class="test-header">
+        <div class="test-title">
+          <span id="testTitleText">漢字テスト</span>
+          <span id="modeLabel" class="mode-label"></span>
+        </div>
+        <div id="instructionText"></div>
+      </div>
+
+      <div class="progress" id="progressText"></div>
+
+      <div class="question-card">
+        <div class="question-number" id="questionNumber"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="answer-space"></div>
+      </div>
+
+      <div id="answerBox" class="answer-box hidden">
+        <div class="answer-label">この問題の答え</div>
+        <div class="answer-text" id="answerText"></div>
+      </div>
+
+      <button onclick="toggleCurrentAnswer()">この問題の答えを表示／非表示</button>
+
+      <div class="button-row">
+        <button class="light" onclick="prevQuestion()">前の問題</button>
+        <button onclick="nextQuestion()">次の問題</button>
+      </div>
+
+      <div class="small-buttons">
+        <button class="secondary" onclick="makeTest()">別の問題を作る</button>
+        <button class="secondary" onclick="toggleAllAnswers()">全解答を表示／非表示</button>
+        <button class="secondary" onclick="window.print()">印刷する</button>
+        <button class="light" onclick="backToSetting()">設定に戻る</button>
+      </div>
+
+      <div id="allAnswerBox" class="all-answer-box hidden">
+        <h2>全解答</h2>
+        <div id="answerList" class="answer-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+{ reading: "ていかん", kanji: "定款" },
+      { reading: "しゃっかん", kanji: "借款" },
+      { reading: "かんさん", kanji: "閑散" },
+      { reading: "かんせい", kanji: "閑静" },
+      { reading: "かんよう", kanji: "寛容" },
+      { reading: "かんだい", kanji: "寛大" },
+      { reading: "いかん", kanji: "遺憾" },
+      { reading: "へんかん", kanji: "返還" },
+      { reading: "せいかん", kanji: "生還" },
+      { reading: "かんせん", kanji: "艦船" },
+      { reading: "きかんてん", kanji: "旗艦店" },
+      { reading: "がんこ", kanji: "頑固" },
+      { reading: "がんけん", kanji: "頑健" },
+      { reading: "きが", kanji: "飢餓" },
+      { reading: "う　える", kanji: "飢える" },
+      { reading: "べんぎ", kanji: "便宜" },
+      { reading: "じぎ", kanji: "時宜" },
+      { reading: "しんぎ", kanji: "真偽" },
+      { reading: "いつわ　る", kanji: "偽る" },
+      { reading: "もぎ", kanji: "模擬" },
+      { reading: "ぎじんほう", kanji: "擬人法" },
+      { reading: "きゅうめい", kanji: "糾明" },
+      { reading: "ふんきゅう", kanji: "紛糾" },
+      { reading: "きゅうち", kanji: "窮地" },
+      { reading: "きわ　まる", kanji: "窮まる" },
+      { reading: "きょぜつ", kanji: "拒絶" },
+      { reading: "こば　む", kanji: "拒む" },
+      { reading: "きょうじゅ", kanji: "享受" },
+      { reading: "きょうらく", kanji: "享楽" },
+      { reading: "きょうげき", kanji: "挟撃" },
+      { reading: "きょうじゅん", kanji: "恭順" },
+      { reading: "はさ　む", kanji: "挟む" },
+      { reading: "うやうや　しい", kanji: "恭しい" },
+      { reading: "きょうせい", kanji: "矯正" },
+      { reading: "た　める", kanji: "矯める" },
+      { reading: "ぎょうてん", kanji: "暁天" },
+      { reading: "あかつき", kanji: "暁" },
+      { reading: "さいきん", kanji: "細菌" },
+      { reading: "さっきん", kanji: "殺菌" },
+      { reading: "きんせん", kanji: "琴線" },
+      { reading: "こと", kanji: "琴" },
+      { reading: "きんが", kanji: "謹賀" },
+      { reading: "つつし　む", kanji: "謹む" },
+      { reading: "きょうきん", kanji: "胸襟" },
+      { reading: "えりあし", kanji: "襟足" },
+      { reading: "ぎんみ", kanji: "吟味" },
+      { reading: "ぎんえい", kanji: "吟詠" },
+      { reading: "いちぐう", kanji: "一隅" },
+      { reading: "すみ", kanji: "隅" },
+      { reading: "くんしょう", kanji: "勲章" },
+      { reading: "しゅくん", kanji: "殊勲" },
+      { reading: "くんとう", kanji: "薫陶" },
+      { reading: "かお　る", kanji: "薫る" },
+      { reading: "ちかけい", kanji: "地下茎" },
+      { reading: "くき", kanji: "茎" },
+      { reading: "けいこく", kanji: "渓谷" },
+      { reading: "せっけい", kanji: "雪渓" },
+      { reading: "けいこう", kanji: "蛍光" },
+      { reading: "ほたるが　り", kanji: "蛍狩り" },
+      { reading: "けいちょう", kanji: "慶弔" },
+      { reading: "けっさく", kanji: "傑作" },
+      { reading: "けいが", kanji: "慶賀" },
+      { reading: "ごうけつ", kanji: "豪傑" },
+      { reading: "けんお", kanji: "嫌悪" },
+      { reading: "けんしん", kanji: "献身" },
+      { reading: "こんだて", kanji: "献立" },
+      { reading: "きら　う", kanji: "嫌う" },
+      { reading: "けんきょ", kanji: "謙虚" },
+      { reading: "けんじょう", kanji: "謙譲" },
+      { reading: "けんし", kanji: "繭糸" },
+      { reading: "まゆ", kanji: "繭" },
+      { reading: "けんちょ", kanji: "顕著" },
+      { reading: "けんびきょう", kanji: "顕微鏡" },
+      { reading: "けんめい", kanji: "懸命" },
+      { reading: "か　ける", kanji: "懸ける" }
+    ];
+
+    let currentQuestions = [];
+    let currentMode = "write";
+    let currentIndex = 0;
+
+    function shuffle(array) {
+      const copied = [...array];
+      for (let i = copied.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copied[i], copied[j]] = [copied[j], copied[i]];
+      }
+      return copied;
+    }
+
+    function makeTest() {
+      currentMode = document.getElementById("testMode").value;
+      const countValue = document.getElementById("questionCount").value;
+      const shuffled = shuffle(questions);
+
+      if (countValue === "all") {
+        currentQuestions = shuffled;
+      } else {
+        currentQuestions = shuffled.slice(0, Number(countValue));
+      }
+
+      currentIndex = 0;
+
+      document.getElementById("settingBox").classList.add("hidden");
+      document.getElementById("testArea").classList.remove("hidden");
+      document.getElementById("answerBox").classList.add("hidden");
+      document.getElementById("allAnswerBox").classList.add("hidden");
+
+      updateHeader();
+      showQuestion();
+      showAllAnswers();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeader() {
+      const testTitleText = document.getElementById("testTitleText");
+      const modeLabel = document.getElementById("modeLabel");
+      const instructionText = document.getElementById("instructionText");
+
+      if (currentMode === "write") {
+        testTitleText.textContent = "漢字書き取りテスト";
+        modeLabel.textContent = "書き";
+        instructionText.textContent = "次の読みを見て、漢字を紙に書きなさい。";
+      } else {
+        testTitleText.textContent = "漢字読みテスト";
+        modeLabel.textContent = "読み";
+        instructionText.textContent = "次の漢字を見て、読みをひらがなで紙に書きなさい。";
+      }
+    }
+
+    function showQuestion() {
+      const q = currentQuestions[currentIndex];
+      const question = currentMode === "write" ? q.reading : q.kanji;
+      const answer = currentMode === "write" ? q.kanji : q.reading;
+
+      document.getElementById("progressText").textContent =
+        "進行状況：" + (currentIndex + 1) + " / " + currentQuestions.length;
+
+      document.getElementById("questionNumber").textContent =
+        "問" + (currentIndex + 1);
+
+      document.getElementById("questionText").textContent = question;
+      document.getElementById("answerText").textContent = answer;
+      document.getElementById("answerBox").classList.add("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        showQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert("最後の問題です。");
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert("最初の問題です。");
+      }
+    }
+
+    function toggleCurrentAnswer() {
+      document.getElementById("answerBox").classList.toggle("hidden");
+    }
+
+    function showAllAnswers() {
+      const answerList = document.getElementById("answerList");
+      answerList.innerHTML = "";
+
+      currentQuestions.forEach((q, index) => {
+        const item = document.createElement("div");
+
+        if (currentMode === "write") {
+          item.textContent = "問" + (index + 1) + "　" + q.reading + " → " + q.kanji;
+        } else {
+          item.textContent = "問" + (index + 1) + "　" + q.kanji + " → " + q.reading;
+        }
+
+        answerList.appendChild(item);
+      });
+    }
+
+    function toggleAllAnswers() {
+      document.getElementById("allAnswerBox").classList.toggle("hidden");
+    }
+
+    function backToSetting() {
+      document.getElementById("settingBox").classList.remove("hidden");
+      document.getElementById("testArea").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (document.getElementById("testArea").classList.contains("hidden")) return;
+      if (event.key === "ArrowRight" || event.key === "Enter") nextQuestion();
+      if (event.key === "ArrowLeft") prevQuestion();
+      if (event.key === " ") {
+        event.preventDefault();
+        toggleCurrentAnswer();
+      }
+    });
+  </script>
+</body>
+</html>
